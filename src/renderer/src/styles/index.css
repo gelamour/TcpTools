@@ -1,0 +1,41 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', Roboto, Helvetica, Arial,
+    sans-serif;
+  background-color: var(--el-bg-color-page, #f5f7fa);
+  color: var(--el-text-color-primary, #303133);
+}
+
+/* Element Plus 暗黑模式下，页面底色使用其定义的页面背景 */
+html.dark body {
+  background-color: var(--el-bg-color-page);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--el-border-color-darker, #c0c4cc);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 暗黑模式浏览器控件（表单等）自动跟随 */
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
