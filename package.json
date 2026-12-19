@@ -1,0 +1,37 @@
+{
+  "name": "tcp-debug-tools",
+  "version": "0.1.0",
+  "description": "TCP Server/Client debugger for local testing engineers",
+  "main": "./out/main/index.js",
+  "author": "tcp-debug-tools",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "vue-tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "test": "vitest run",
+    "build:win": "electron-vite build && electron-builder --win"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^3.0.0"
+  },
+  "devDependencies": {
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@types/node": "^20.14.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "electron": "33.4.11",
+    "electron-builder": "^24.13.0",
+    "electron-vite": "^2.3.0",
+    "element-plus": "^2.7.0",
+    "pinia": "^2.1.7",
+    "typescript": "^5.4.0",
+    "vite": "^5.3.0",
+    "vitest": "^2.1.9",
+    "vue": "^3.4.0",
+    "vue-tsc": "^2.0.0"
+  }
+}
