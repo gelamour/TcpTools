@@ -1,11 +1,19 @@
 import { ipcMain } from 'electron'
-import { DataPayload, IpcChannel, NetworkState, UdpOpenOptions, UdpSendTarget } from './core/types'
-import { getAppState, getNetworkManager, getUdpManager } from './index'
+import {
+  DataPayload,
+  IpcChannel,
+  NetworkState,
+  SerialOpenOptions,
+  UdpOpenOptions,
+  UdpSendTarget
+} from './core/types'
+import { getAppState, getNetworkManager, getSerialManager, getUdpManager } from './index'
 import { configStore } from './index'
 
 export function registerIpcHandlers(): void {
   const mgr = getNetworkManager()
   const udpMgr = getUdpManager()
+  const serialMgr = getSerialManager()
 
   ipcMain.handle(IpcChannel.serverStart, async (_e, port: number, host?: string) => {
     const res = await mgr.serverStart(port, host ?? '0.0.0.0')
@@ -61,5 +69,25 @@ export function registerIpcHandlers(): void {
 
   ipcMain.handle(IpcChannel.udpClose, async (_e, id: string) => {
     return udpMgr.close(id)
+  })
+
+  ipcMain.handle(IpcChannel.serialList, async () => {
+    return serialMgr.list()
+  })
+
+  ipcMain.handle(IpcChannel.serialOpen, async (_e, options: SerialOpenOptions) => {
+    return serialMgr.open(options)
+  })
+
+  ipcMain.handle(IpcChannel.serialClose, async () => {
+    return serialMgr.close()
+  })
+
+  ipcMain.handle(IpcChannel.serialSend, async (_e, payload: DataPayload) => {
+    return serialMgr.send(payload)
+  })
+
+  ipcMain.handle(IpcChannel.serialGetState, async () => {
+    return serialMgr.getState()
   })
 }

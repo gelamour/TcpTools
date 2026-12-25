@@ -321,16 +321,17 @@ watch(
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--el-border-color-light);
   border-radius: 6px;
   overflow: hidden;
 }
 .view-title {
   padding: 6px 10px;
-  background: #f0f2f5;
+  background: var(--el-fill-color-light);
+  color: var(--el-text-color-primary);
   font-size: 13px;
   font-weight: 600;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--el-border-color-light);
 }
 .view-body {
   flex: 1;
@@ -339,12 +340,12 @@ watch(
   min-height: 0;
 }
 .ev {
-  border-bottom: 1px dashed #ececec;
+  border-bottom: 1px dashed var(--el-border-color-lighter);
   padding: 4px 6px;
 }
 .ev-time {
   font-size: 11px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
 }
 .ev-mono {
   display: flex;
@@ -353,12 +354,12 @@ watch(
   font-size: 12px;
 }
 .ev-data {
-  color: #409eff;
+  color: var(--el-color-primary);
   word-break: break-all;
   white-space: pre-wrap;
 }
 .empty {
-  color: #909399;
+  color: var(--el-text-color-secondary);
   text-align: center;
   padding: 20px 0;
   font-size: 13px;

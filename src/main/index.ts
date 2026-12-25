@@ -4,6 +4,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { registerIpcHandlers } from './ipc'
 import { NetworkManager } from './core/NetworkManager'
 import { UdpManager } from './core/UdpManager'
+import { SerialManager } from './core/SerialManager'
 import { ConfigStore } from './store/ConfigStore'
 import { setWindowProvider, push } from './core/bridge'
 import { mergeNetworkState } from './core/state'
@@ -13,6 +14,7 @@ let mainWindow: BrowserWindow | null = null
 export const configStore = new ConfigStore()
 const networkManager = new NetworkManager()
 const udpManager = new UdpManager()
+const serialManager = new SerialManager()
 
 export function getMainWindow(): BrowserWindow | null {
   return mainWindow
@@ -22,6 +24,9 @@ export function getNetworkManager(): NetworkManager {
 }
 export function getUdpManager(): UdpManager {
   return udpManager
+}
+export function getSerialManager(): SerialManager {
+  return serialManager
 }
 
 /** 合并 TCP（含 Server 状态）与 UDP 会话的统一运行时快照 */
@@ -47,7 +52,7 @@ function createWindow(): void {
     minHeight: 640,
     show: false,
     autoHideMenuBar: true,
-    title: 'TCP 调试工具',
+    title: '数据调试工具',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false,
@@ -97,4 +102,5 @@ app.on('window-all-closed', () => {
 app.on('before-quit', () => {
   networkManager.dispose()
   udpManager.dispose()
+  serialManager.dispose()
 })

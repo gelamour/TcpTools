@@ -21,6 +21,11 @@ const api: TcpApi = {
   getState: () => ipcRenderer.invoke(IpcChannel.getState),
   udpOpen: (options) => ipcRenderer.invoke(IpcChannel.udpOpen, options),
   udpClose: (id) => ipcRenderer.invoke(IpcChannel.udpClose, id),
+  serialList: () => ipcRenderer.invoke(IpcChannel.serialList),
+  serialOpen: (options) => ipcRenderer.invoke(IpcChannel.serialOpen, options),
+  serialClose: () => ipcRenderer.invoke(IpcChannel.serialClose),
+  serialSend: (payload) => ipcRenderer.invoke(IpcChannel.serialSend, payload),
+  serialGetState: () => ipcRenderer.invoke(IpcChannel.serialGetState),
 
   onDataReceived: subscribe(IpcChannel.dataReceived),
   onDataSent: subscribe(IpcChannel.dataSent),
@@ -32,6 +37,10 @@ const api: TcpApi = {
   onClientError: subscribe(IpcChannel.clientError),
   onServerError: subscribe(IpcChannel.serverError),
   onUdpError: subscribe(IpcChannel.udpError),
+  onSerialDataReceived: subscribe(IpcChannel.serialDataReceived),
+  onSerialDataSent: subscribe(IpcChannel.serialDataSent),
+  onSerialStateUpdated: subscribe(IpcChannel.serialStateUpdated),
+  onSerialError: subscribe(IpcChannel.serialError),
   onLog: subscribe(IpcChannel.log),
   onStateUpdated: subscribe(IpcChannel.stateUpdated)
 }

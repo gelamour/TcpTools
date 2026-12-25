@@ -2,23 +2,30 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useSessionStore } from './stores/sessionStore'
+import { useSerialStore } from './stores/serialStore'
 import ServerPanel from './components/ServerPanel.vue'
 import ClientPanel from './components/ClientPanel.vue'
 import UdpPanel from './components/UdpPanel.vue'
 import ConnectionList from './components/ConnectionList.vue'
 import DataView from './components/DataView.vue'
 import LogPanel from './components/LogPanel.vue'
+import SerialPanel from './components/SerialPanel.vue'
 import ThemeSwitch from './components/ThemeSwitch.vue'
 
 const session = useSessionStore()
+const serial = useSerialStore()
 
-const activeTab = ref<'data' | 'log'>('data')
+const activeTab = ref<'data' | 'log' | 'serial'>('data')
 const unsubscribes: Array<() => void> = []
 
 onMounted(async () => {
   // 拉取初始状态
-  const state = await window.tcpApi.getState()
+  const [state, serialState] = await Promise.all([
+    window.tcpApi.getState(),
+    window.tcpApi.serialGetState()
+  ])
   session.applyState(state)
+  serial.applyState(serialState)
 
   const api = window.tcpApi
   unsubscribes.push(
@@ -58,7 +65,12 @@ onMounted(async () => {
       })
     ),
     // 运行期 UDP 错误：主进程已写日志，这里只做即时提醒
-    api.onUdpError((e) => ElMessage.error(`UDP 错误: ${e.error}`))
+    api.onUdpError((e) => ElMessage.error(`UDP 错误: ${e.error}`)),
+    // 串口状态与收发事件
+    api.onSerialStateUpdated(serial.applyState),
+    api.onSerialDataReceived(serial.pushReceived),
+    api.onSerialDataSent(serial.pushSent),
+    api.onSerialError((e) => ElMessage.error(`串口错误: ${e.error}`))
   )
 })
 
@@ -70,15 +82,20 @@ onUnmounted(() => {
 <template>
   <div class="layout">
     <header class="header">
-      <span class="brand">TCP 调试工具</span>
+      <span class="brand">数据调试工具</span>
       <el-tabs v-model="activeTab" class="tabs">
         <el-tab-pane label="数据" name="data" />
         <el-tab-pane label="日志" name="log" />
+        <el-tab-pane label="串口" name="serial" />
       </el-tabs>
       <ThemeSwitch />
     </header>
 
-    <main class="body">
+    <main v-if="activeTab === 'serial'" class="body">
+      <SerialPanel />
+    </main>
+
+    <main v-else class="body">
       <aside class="left">
         <ServerPanel />
         <ClientPanel />

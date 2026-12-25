@@ -107,13 +107,13 @@ function exportLogs(): void {
 }
 .log-line {
   padding: 2px 8px;
-  border-bottom: 1px solid #f7f7f7;
+  border-bottom: 1px solid var(--el-border-color-extra-light);
 }
 .log-line:hover {
-  background: #fafafa;
+  background: var(--el-fill-color-light);
 }
 .time {
-  color: #909399;
+  color: var(--el-text-color-secondary);
   margin-right: 8px;
 }
 .lvl {
@@ -121,23 +121,23 @@ function exportLogs(): void {
   font-weight: 600;
 }
 .conn {
-  color: #7d7d7d;
+  color: var(--el-text-color-regular);
   margin-right: 8px;
 }
 .lv-info .lvl {
-  color: #409eff;
+  color: var(--el-color-primary);
 }
 .lv-success .lvl {
-  color: #67c23a;
+  color: var(--el-color-success);
 }
 .lv-warn .lvl {
-  color: #e6a23c;
+  color: var(--el-color-warning);
 }
 .lv-error .lvl {
-  color: #f56c6c;
+  color: var(--el-color-danger);
 }
 .empty {
-  color: #909399;
+  color: var(--el-text-color-secondary);
   text-align: center;
   padding: 20px 0;
 }

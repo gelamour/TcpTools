@@ -90,6 +90,11 @@ export const IpcChannel = {
   getState: 'network:getState',
   udpOpen: 'udp:open',
   udpClose: 'udp:close',
+  serialList: 'serial:list',
+  serialOpen: 'serial:open',
+  serialClose: 'serial:close',
+  serialSend: 'serial:send',
+  serialGetState: 'serial:getState',
   // event (main -> renderer)
   dataReceived: 'event:dataReceived',
   dataSent: 'event:dataSent',
@@ -101,6 +106,10 @@ export const IpcChannel = {
   clientError: 'event:clientError',
   serverError: 'event:serverError',
   udpError: 'event:udpError',
+  serialDataReceived: 'event:serialDataReceived',
+  serialDataSent: 'event:serialDataSent',
+  serialStateUpdated: 'event:serialStateUpdated',
+  serialError: 'event:serialError',
   log: 'event:log',
   stateUpdated: 'event:stateUpdated'
 } as const
@@ -118,6 +127,11 @@ export interface TcpApi {
   getState(): Promise<NetworkState>
   udpOpen(options: UdpOpenOptions): Promise<{ ok: boolean; id?: string; error?: string }>
   udpClose(id: string): Promise<{ ok: boolean; error?: string }>
+  serialList(): Promise<SerialPortInfo[]>
+  serialOpen(options: SerialOpenOptions): Promise<{ ok: boolean; error?: string }>
+  serialClose(): Promise<{ ok: boolean; error?: string }>
+  serialSend(payload: DataPayload): Promise<{ ok: boolean; error?: string }>
+  serialGetState(): Promise<SerialState>
 
   onDataReceived(cb: (e: DataEvent) => void): () => void
   onDataSent(cb: (e: DataEvent) => void): () => void
@@ -129,6 +143,10 @@ export interface TcpApi {
   onClientError(cb: (e: { connId: string; error: string }) => void): () => void
   onServerError(cb: (e: { error: string }) => void): () => void
   onUdpError(cb: (e: { connId: string; error: string }) => void): () => void
+  onSerialDataReceived(cb: (e: SerialDataEvent) => void): () => void
+  onSerialDataSent(cb: (e: SerialDataEvent) => void): () => void
+  onSerialStateUpdated(cb: (s: SerialState) => void): () => void
+  onSerialError(cb: (e: { error: string }) => void): () => void
   onLog(cb: (e: LogEntry) => void): () => void
   onStateUpdated(cb: (s: NetworkState) => void): () => void
 }
@@ -137,4 +155,40 @@ export interface TcpApi {
 export interface NetworkState {
   server: { running: boolean; port?: number; host?: string }
   connections: ConnectionInfo[]
+}
+
+/** 串口校验位 */
+export type SerialParity = 'none' | 'even' | 'odd' | 'mark' | 'space'
+
+/** 枚举到的串口设备信息 */
+export interface SerialPortInfo {
+  path: string
+  manufacturer?: string
+  friendlyName?: string
+  vendorId?: string
+  productId?: string
+}
+
+/** 打开串口参数 */
+export interface SerialOpenOptions {
+  path: string
+  baudRate: number
+  dataBits: 5 | 6 | 7 | 8
+  stopBits: 1 | 1.5 | 2
+  parity: SerialParity
+}
+
+/** 串口当前状态 */
+export interface SerialState {
+  opened: boolean
+  path?: string
+  options?: SerialOpenOptions
+}
+
+/** 串口数据事件 */
+export interface SerialDataEvent {
+  path: string
+  direction: 'in' | 'out'
+  timestamp: number
+  data: number[]
 }
